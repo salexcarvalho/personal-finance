@@ -22,6 +22,7 @@ import { AuthPage } from '@/components/auth-page'
 import { CSVImportDialog } from '@/components/csv-import-dialog'
 import { OCRScanDialog } from '@/components/ocr-scan-dialog'
 import { AIInsightsPanel } from '@/components/ai-insights-panel'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { authService } from '@/lib/auth'
 import { generateFinancialInsights } from '@/lib/ai-insights'
@@ -197,6 +198,7 @@ function App() {
                 </Button>
               </>
             )}
+            <ThemeToggle />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full">

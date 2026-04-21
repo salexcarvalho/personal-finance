@@ -6,6 +6,10 @@
     @apply border-border
   }
   
+  html {
+    transition: background-color 200ms ease-in-out, color 200ms ease-in-out;
+  }
+  
   body {
     font-family: 'Inter', sans-serif;
   }
@@ -51,6 +55,42 @@
   --ring: oklch(0.60 0.15 200);
   
   --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.15 0.02 250);
+  --foreground: oklch(0.95 0.01 250);
+  
+  --card: oklch(0.20 0.02 250);
+  --card-foreground: oklch(0.95 0.01 250);
+  
+  --popover: oklch(0.18 0.02 250);
+  --popover-foreground: oklch(0.95 0.01 250);
+  
+  --primary: oklch(0.85 0.02 250);
+  --primary-foreground: oklch(0.15 0.02 250);
+  
+  --secondary: oklch(0.35 0.02 250);
+  --secondary-foreground: oklch(0.95 0.01 250);
+  
+  --muted: oklch(0.25 0.02 250);
+  --muted-foreground: oklch(0.65 0.01 250);
+  
+  --accent: oklch(0.55 0.15 200);
+  --accent-foreground: oklch(0.98 0 0);
+  
+  --destructive: oklch(0.55 0.20 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  
+  --success: oklch(0.60 0.18 145);
+  --success-foreground: oklch(0.98 0 0);
+  
+  --warning: oklch(0.65 0.15 70);
+  --warning-foreground: oklch(0.15 0.02 250);
+  
+  --border: oklch(0.30 0.02 250);
+  --input: oklch(0.30 0.02 250);
+  --ring: oklch(0.55 0.15 200);
 }
 
 @theme {

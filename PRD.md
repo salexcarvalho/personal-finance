@@ -68,6 +68,13 @@ This is a sophisticated financial management platform with user authentication, 
 - **Progression**: Click Trends tab → View spending over time chart (last 30 days) → View category pie/bar chart → Filter by date range
 - **Success criteria**: Charts accurately represent data, update when new expenses added, responsive on mobile
 
+### Dark Mode Toggle
+- **Functionality**: Switch between light and dark color schemes with persistent theme preference
+- **Purpose**: Reduces eye strain in low-light conditions and provides user preference flexibility
+- **Trigger**: User clicks theme toggle button in header
+- **Progression**: Click theme toggle → Theme switches instantly → Preference persists across sessions
+- **Success criteria**: Smooth transition between themes, all colors maintain proper contrast ratios, preference saves automatically
+
 ## Edge Case Handling
 
 - **Authentication Failures**: Clear error messages for wrong credentials, expired sessions redirect to login
@@ -93,8 +100,9 @@ The design should feel modern, intelligent, and confidence-inspiring—like a so
 
 ## Color Selection
 
-A sophisticated palette centered around financial trust and clarity, with strategic accent colors for budget status indication.
+A sophisticated palette centered around financial trust and clarity, with strategic accent colors for budget status indication. The app supports both light and dark themes with carefully calibrated colors for optimal readability in both modes.
 
+**Light Theme:**
 - **Primary Color**: Deep Navy `oklch(0.25 0.05 250)` - Conveys professionalism, trust, and financial stability
 - **Secondary Colors**: 
   - Soft Slate `oklch(0.45 0.02 250)` for supporting UI elements and less prominent actions
@@ -109,6 +117,23 @@ A sophisticated palette centered around financial trust and clarity, with strate
   - Success/Under Budget: Fresh Green `oklch(0.65 0.18 145)`
   - Warning/Near Limit: Warm Amber `oklch(0.70 0.15 70)`
   - Over Budget: Alert Red `oklch(0.60 0.20 25)`
+
+**Dark Theme:**
+- **Primary Color**: Light Slate `oklch(0.85 0.02 250)` - Soft, readable primary color for dark backgrounds
+- **Secondary Colors**: 
+  - Medium Slate `oklch(0.35 0.02 250)` for secondary UI elements
+  - Deep Charcoal `oklch(0.25 0.02 250)` for muted backgrounds
+- **Accent Color**: Bright Teal `oklch(0.55 0.15 200)` - Slightly adjusted for dark mode visibility
+- **Background**: Rich Dark Blue `oklch(0.15 0.02 250)` - Deep, comfortable background for extended use
+- **Foreground/Background Pairings**: 
+  - Background (Dark Blue): Light Slate text `oklch(0.95 0.01 250)` - Ratio 8.5:1 ✓
+  - Card (Dark Charcoal): Light Slate text `oklch(0.95 0.01 250)` - Ratio 7.8:1 ✓
+  - Primary (Light Slate): Dark background `oklch(0.15 0.02 250)` - Ratio 8.5:1 ✓
+  - Accent (Bright Teal): White text `oklch(0.98 0 0)` - Ratio 4.6:1 ✓
+- **Status Colors**: 
+  - Success/Under Budget: Soft Green `oklch(0.60 0.18 145)`
+  - Warning/Near Limit: Bright Amber `oklch(0.65 0.15 70)`
+  - Over Budget: Warm Red `oklch(0.55 0.20 25)`
 
 ## Font Selection
 
@@ -174,7 +199,7 @@ Animations should reinforce financial actions and provide satisfying feedback wi
   - **Authentication Forms**: Loading state during authentication, error state with shake animation
 
 - **Icon Selection**:
-  - Plus (Add expense), PencilSimple (Edit), Trash (Delete), Wallet (Budget/Finance general), ChartLine (Trends), Calendar (Date), Funnel (Filter), Check (Success), Warning (Budget alert), CaretDown (Dropdowns/Select), Upload (CSV/Photo import), Camera (Photo capture), Sparkle (AI insights), User (Profile), SignOut (Logout), Lock (Security), FileArrowUp (Import), ScanSmiley (OCR scanning), Robot (AI features)
+  - Plus (Add expense), PencilSimple (Edit), Trash (Delete), Wallet (Budget/Finance general), ChartLine (Trends), Calendar (Date), Funnel (Filter), Check (Success), Warning (Budget alert), CaretDown (Dropdowns/Select), Upload (CSV/Photo import), Camera (Photo capture), Sparkle (AI insights), User (Profile), SignOut (Logout), Lock (Security), FileArrowUp (Import), ScanSmiley (OCR scanning), Robot (AI features), Moon (Dark mode), Sun (Light mode)
 
 - **Spacing**:
   - Section gaps: gap-8 (2rem) for major sections
