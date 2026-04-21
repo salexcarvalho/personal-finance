@@ -1,0 +1,148 @@
+# Planning Guide
+
+A personal finance tracker that empowers users to take control of their spending by logging expenses, setting category budgets, and visualizing spending patterns over time.
+
+**Experience Qualities**: 
+1. **Empowering** - Users should feel in control of their finances with clear visibility into where their money goes
+2. **Immediate** - Expense logging should be frictionless and instant, with real-time budget updates
+3. **Insightful** - Data visualizations should reveal spending patterns at a glance without overwhelming detail
+
+**Complexity Level**: Light Application (multiple features with basic state)
+This is a straightforward personal finance tool with CRUD operations for expenses, budget tracking, and basic data visualization—no complex calculations or multi-user features required.
+
+## Essential Features
+
+### Expense Logging
+- **Functionality**: Add, edit, and delete individual expense entries with amount, category, description, and date
+- **Purpose**: Creates a complete spending record for analysis and awareness
+- **Trigger**: User clicks "Add Expense" button or opens the expense form
+- **Progression**: Click Add Expense → Fill form (amount, category, description, date) → Submit → Expense appears in list with visual confirmation
+- **Success criteria**: Expense persists in storage, appears in the list immediately, updates relevant budget and totals
+
+### Category Budgets
+- **Functionality**: Set monthly budget limits for spending categories (groceries, transport, entertainment, etc.)
+- **Purpose**: Provides spending guardrails and alerts when approaching limits
+- **Trigger**: User navigates to budget settings and sets amounts per category
+- **Progression**: Open Budget Settings → Select category → Enter monthly limit → Save → Progress bars update showing current spending vs. budget
+- **Success criteria**: Budget limits persist, progress indicators accurately reflect spending percentage, visual warning when exceeding budget
+
+### Spending Overview
+- **Functionality**: Dashboard view showing total spending, category breakdown, and budget status
+- **Purpose**: Provides at-a-glance financial health check
+- **Trigger**: Default view on app load
+- **Progression**: App loads → Dashboard displays total spending for current month → Category cards show spending vs. budget → Quick add expense always accessible
+- **Success criteria**: All data reflects current state, calculations are accurate, loads instantly
+
+### Spending Trends Visualization
+- **Functionality**: Charts showing spending over time and category distribution
+- **Purpose**: Reveals patterns and helps identify spending habits
+- **Trigger**: User switches to "Trends" view/tab
+- **Progression**: Click Trends tab → View spending over time chart (last 30 days) → View category pie/bar chart → Filter by date range
+- **Success criteria**: Charts accurately represent data, update when new expenses added, responsive on mobile
+
+## Edge Case Handling
+
+- **Empty State**: First-time users see welcoming empty state with call-to-action to add first expense or set budgets
+- **No Budget Set**: Categories without budgets show spending total only, with prompt to set budget
+- **Budget Exceeded**: Visual warning (red indicator) when category spending exceeds budget, not blocking
+- **Invalid Input**: Form validation prevents negative amounts, future dates beyond today, empty required fields
+- **Deletion Confirmation**: Confirm before deleting expenses to prevent accidental data loss
+- **No Data for Charts**: Trends view shows helpful message encouraging user to log expenses
+
+## Design Direction
+
+The design should feel modern, professional, and confidence-inspiring—like a financial tool that's both capable and approachable. It should balance data density with breathing room, making numbers feel manageable rather than overwhelming. The aesthetic should evoke trust through clean organization while maintaining warmth through thoughtful color use.
+
+## Color Selection
+
+A sophisticated palette centered around financial trust and clarity, with strategic accent colors for budget status indication.
+
+- **Primary Color**: Deep Navy `oklch(0.25 0.05 250)` - Conveys professionalism, trust, and financial stability
+- **Secondary Colors**: 
+  - Soft Slate `oklch(0.45 0.02 250)` for supporting UI elements and less prominent actions
+  - Cool Gray `oklch(0.90 0.01 250)` for backgrounds and cards to create subtle depth
+- **Accent Color**: Vibrant Teal `oklch(0.60 0.15 200)` - Energetic highlight for CTAs and important interactions, suggesting forward progress
+- **Foreground/Background Pairings**: 
+  - Primary (Deep Navy): White text `oklch(0.98 0 0)` - Ratio 9.2:1 ✓
+  - Accent (Vibrant Teal): White text `oklch(0.98 0 0)` - Ratio 4.9:1 ✓
+  - Background (Cool Gray): Deep Navy text `oklch(0.25 0.05 250)` - Ratio 8.8:1 ✓
+  - Card (White): Soft Slate text `oklch(0.45 0.02 250)` - Ratio 5.1:1 ✓
+- **Status Colors**:
+  - Success/Under Budget: Fresh Green `oklch(0.65 0.18 145)`
+  - Warning/Near Limit: Warm Amber `oklch(0.70 0.15 70)`
+  - Over Budget: Alert Red `oklch(0.60 0.20 25)`
+
+## Font Selection
+
+Typefaces should project clarity and precision—appropriate for financial data—while remaining friendly and readable for extended use.
+
+- **Primary Font**: Space Grotesk - A geometric sans-serif with technical precision that feels modern without being cold, perfect for UI elements and headings
+- **Secondary Font**: Inter - For body text and data displays, offering excellent legibility at all sizes with tabular figures for aligned numbers
+
+- **Typographic Hierarchy**: 
+  - H1 (Page Titles): Space Grotesk Bold/32px/tight letter-spacing (-0.5px)
+  - H2 (Section Headers): Space Grotesk Semibold/24px/normal
+  - H3 (Card Titles): Space Grotesk Medium/18px/normal
+  - Body (Descriptions): Inter Regular/15px/relaxed line-height (1.6)
+  - Data Display (Numbers/Amounts): Inter Semibold/16px/tabular-nums
+  - Labels: Inter Medium/13px/slight letter-spacing (0.3px)
+  - Buttons: Space Grotesk Medium/15px/normal
+
+## Animations
+
+Animations should reinforce financial actions and provide satisfying feedback without delaying user tasks. Focus on purposeful micro-interactions that confirm actions and guide attention.
+
+- **Expense Addition**: Slide-in animation (300ms) when new expense appears in list, with subtle bounce to create moment of satisfaction
+- **Budget Progress**: Smooth fill animation on progress bars when values update, emphasizing change in spending
+- **Form Interactions**: Soft focus state transitions (150ms) with subtle scale on inputs to guide data entry
+- **Success States**: Brief checkmark animation (400ms) with fade when saving completes
+- **Chart Loading**: Fade-in with slight upward motion (400ms) as data visualizes
+- **Delete Confirmation**: Gentle shake animation (200ms) on delete button to emphasize caution
+
+## Component Selection
+
+- **Components**:
+  - **Card**: Primary container for expense list, budget summaries, and chart displays with subtle shadow
+  - **Button**: Primary (accent teal) for "Add Expense", secondary (outline) for filters and actions, destructive variant for delete
+  - **Dialog**: For add/edit expense form, providing focus without navigation
+  - **Form + Input + Label**: Structured expense entry with clean validation states
+  - **Select**: Category picker with custom options per user needs
+  - **Progress**: Budget progress bars with color-coded fill (green→amber→red)
+  - **Tabs**: Switch between Dashboard, Expenses, Trends, and Budget views
+  - **Calendar**: Date picker for expense date selection
+  - **Alert**: Budget warnings when spending exceeds limits
+  - **Separator**: Visual dividers between expense entries and sections
+  - **Badge**: Category tags on expenses, color-coded by type
+  - **Scroll Area**: Smooth scrolling for expense lists
+
+- **Customizations**:
+  - **Expense List Item**: Custom component with left border color-coded by category, showing amount prominently
+  - **Budget Card**: Custom component combining progress bar, spent/limit display, and visual status indicator
+  - **Stat Card**: Large number display for total spending with comparison context
+  - **Chart Container**: Wrapper for D3/Recharts visualizations with consistent styling
+
+- **States**:
+  - **Buttons**: Hover lifts slightly (2px shadow increase), active state scales down (0.98), disabled grays out with reduced opacity
+  - **Inputs**: Focus state with accent border glow and subtle scale (1.01), error state with red border and shake
+  - **Cards**: Hover state subtle shadow increase on interactive cards (expense items)
+  - **Progress Bars**: Animated fill with color transition as percentage increases (green→amber at 80%→red at 100%)
+
+- **Icon Selection**:
+  - Plus (Add expense), PencilSimple (Edit), Trash (Delete), Wallet (Budget/Finance general), ChartLine (Trends), Calendar (Date), Funnel (Filter), Check (Success), Warning (Budget alert), CaretDown (Dropdowns/Select)
+
+- **Spacing**:
+  - Section gaps: gap-8 (2rem) for major sections
+  - Card padding: p-6 (1.5rem) for comfortable interior space
+  - Form fields: space-y-4 (1rem) for clear field separation
+  - Expense list items: py-3 (0.75rem) for touch-friendly tap targets
+  - Button padding: px-6 py-2.5 for balanced clickable area
+  - Container max-width: max-w-7xl for optimal reading width
+
+- **Mobile**:
+  - Tabs convert to bottom navigation bar on mobile for thumb accessibility
+  - Expense form takes full screen on mobile as sheet/drawer
+  - Cards stack vertically with full width
+  - Charts scale down with simplified displays (fewer data points visible)
+  - Floating action button (FAB) for "Add Expense" positioned bottom-right
+  - Budget cards show progress bars more prominently, numbers stack vertically
+  - Table views convert to card-based lists with key info prioritized
